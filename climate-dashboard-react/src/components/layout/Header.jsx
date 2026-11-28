@@ -1,4 +1,5 @@
-// src/components/layout/Header.jsx
+
+ // src/components/layout/Header.jsx
 
 import { ArrowLeft } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
@@ -17,32 +18,38 @@ export default function Header({
   setYear,
   metric,
   setMetric,
+  showObservationControls = true,
 }) {
   const navigate = useNavigate();
   const location = useLocation();
 
-  const viewMode = location.pathname === "/insights" ? "insights" : "feed";
+  const viewMode =
+    location.pathname === "/insights" ? "insights" : "feed";
 
   const SHOW_VIEW_TOGGLE = false;
 
-function handleBack() {
-  const pathname = location.pathname;
+  function handleBack() {
+    const pathname = location.pathname;
 
-  const isPlacePage = places.some(
-    (p) => pathname === `/${p.slug}`
-  );
+    const isPlacePage = places.some(
+      (p) => pathname === `/${p.slug}`
+    );
 
-  const isInsights = pathname === "/insights";
+    const isInsights = pathname === "/insights";
 
-  if (isPlacePage || isInsights) {
-    navigate("/");
-    return;
+    if (isPlacePage || isInsights) {
+      navigate("/");
+      return;
+    }
+
+    navigate(-1);
   }
 
-  navigate(-1);
-}
-
-  const years = [{ year: 2024 }, { year: 2025 }, { year: 2026 }];
+  const years = [
+    { year: 2024 },
+    { year: 2025 },
+    { year: 2026 },
+  ];
 
   const metricControl = (
     <MetricSelector
@@ -56,80 +63,86 @@ function handleBack() {
 
   return (
     <header className="sticky top-0 z-50 bg-[#1E1E1E]/80 backdrop-blur-xl border-b border-white/10">
-      {/* Outer wrapper */}
       <div className="max-w-[1200px] mx-auto px-4">
-        {/* =========================
-            ROW A — Context Bar
-           ========================= */}
+
+        {/* ROW A — Context Bar */}
+
         <div className="py-4 flex items-center justify-between relative">
-          {/* Desktop centered view toggle stays*/}
+
           {SHOW_VIEW_TOGGLE && (
-          <div className="absolute left-1/2 -translate-x-1/2 hidden md:block">
-            <ViewToggle />
-          </div>)}
+            <div className="absolute left-1/2 -translate-x-1/2 hidden md:block">
+              <ViewToggle />
+            </div>
+          )}
 
-{/* LEFT: back + place */}
-<div className="flex items-center gap-3 min-w-0 flex-1">
-  <NavPill onClick={handleBack} ariaLabel="Back" variant="icon">
-    <ArrowLeft className="w-5 h-5" />
-  </NavPill>
+          {/* LEFT — Back and place */}
 
-  <div className="min-w-0 flex-1 flex items-center">
-    <PlaceSelector
-      place={place}
-      setPlace={setPlace}
-      className="min-w-0 max-w-[16ch] md:max-w-none"
-    />
-  </div>
-</div>
+          <div className="flex items-center gap-3 min-w-0 flex-1">
+            <NavPill
+              onClick={handleBack}
+              ariaLabel="Back"
+              variant="icon"
+            >
+              <ArrowLeft className="w-5 h-5" />
+            </NavPill>
 
-{/* RIGHT: Year selector now available on mobile too */}
-<div className="flex items-center gap-3 shrink-0">
-  <YearSelector
-    years={years}
-    selectedYear={year}
-    onYearChange={setYear}
-    compact
-  />
+            <div className="min-w-0 flex-1 flex items-center">
+              <PlaceSelector
+                place={place}
+                setPlace={setPlace}
+                className="min-w-0 max-w-[16ch] md:max-w-none"
+              />
+            </div>
+          </div>
 
-  {/* Desktop-only metric selector stays in header row */}
-  <div className="hidden md:block">
-    {viewMode === "insights" ? (
-      <InfoTooltip
-        content="In Insights, metrics are viewed together rather than individually."
-        maxWidth="260px"
-        hideIcon
-      >
-        {metricControl}
-      </InfoTooltip>
-    ) : (
-      metricControl
-    )}
-  </div>
-</div>
+          {/* RIGHT — Observation controls */}
+
+          {showObservationControls && (
+            <div className="flex items-center gap-3 shrink-0">
+              <YearSelector
+                years={years}
+                selectedYear={year}
+                onYearChange={setYear}
+                compact
+              />
+
+              <div className="hidden md:block">
+                {viewMode === "insights" ? (
+                  <InfoTooltip
+                    content="In Insights, metrics are viewed together rather than individually."
+                    maxWidth="260px"
+                    hideIcon
+                  >
+                    {metricControl}
+                  </InfoTooltip>
+                ) : (
+                  metricControl
+                )}
+              </div>
+            </div>
+          )}
         </div>
 
-        {/* =========================
-            ROW B — Mobile Controls
-          ========================= */}
-<div className="pb-4 md:hidden grid grid-cols-[1fr_auto_1fr] items-center">
-  {/* LEFT: spacer */}
-  <div />
+        {/* ROW B — Mobile controls */}
 
-  {/* CENTER: toggle or empty placeholder */}
-  <div className="flex justify-center">
-    {SHOW_VIEW_TOGGLE ? <ViewToggle /> : null}
-  </div>
+        {showObservationControls && (
+          <div className="pb-4 md:hidden grid grid-cols-[1fr_auto_1fr] items-center">
+            <div />
 
-  {/* RIGHT: metric selector (Feed only) */}
-  <div className="flex justify-end">
-    {viewMode === "feed" ? metricControl : <div />}
-  </div>
-</div>
+            <div className="flex justify-center">
+              {SHOW_VIEW_TOGGLE ? <ViewToggle /> : null}
+            </div>
+
+            <div className="flex justify-end">
+              {viewMode === "feed" ? metricControl : <div />}
+            </div>
+          </div>
+        )}
       </div>
     </header>
   );
 }
+
 
 
 

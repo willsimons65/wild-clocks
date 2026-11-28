@@ -4,7 +4,7 @@ import React, { useState, useEffect, useMemo } from "react";
 import { useNavigate, useParams, useLocation } from "react-router-dom";
 import Header from "@/components/layout/Header";
 import MonthBlock from "@/components/layout/MonthBlock";
-import MonthSortControl from "@/components/ui/MonthSortControl";
+import ObservationToolbar from "@/components/layout/ObservationToolbar";
 import { loadWeatherSpreadsheet } from "@/utils/loadSpreadsheet";
 import { groupByMonth } from "@/utils/charts";
 import SentinelBanner from "@/components/sentinel/SentinelBanner";
@@ -246,6 +246,7 @@ const renderMonthBlock = (month, section = "all") => {
         setYear={setYear}
         metric={metric}
         setMetric={setMetric}
+        showObservationControls={false}
       />
 
       <main className="max-w-[1200px] mx-auto p-6 space-y-8">
@@ -267,63 +268,21 @@ const renderMonthBlock = (month, section = "all") => {
         ]}
         />
 
-        <div className="relative flex flex-col md:flex-row md:items-center md:justify-center gap-4">
-        <div className="inline-flex rounded-full border border-white/15 bg-black/20 p-0.5 text-sm">
-          <button
-            type="button"
-                onClick={() =>
-                navigate("/thousand-year-trust/feed", { replace: true })
-                }
-                className={`rounded-full px-8 py-1 transition-colors ${
-              view === "feed"
-                ? "bg-white/15 text-white"
-                : "text-white/55 hover:text-white/80"
-            }`}
-          >
-    Observations
-  </button>
-
-<button
-  type="button"
-  onClick={() =>
-    navigate("/thousand-year-trust/trends", { replace: true })
+<ObservationToolbar
+  place={place}
+  year={year}
+  setYear={setYear}
+  metric={metric}
+  setMetric={setMetric}
+  sortOrder={sortOrder}
+  setSortOrder={setSortOrder}
+  view={view}
+  onViewChange={(nextView) =>
+    navigate(`/thousand-year-trust/${nextView}`, {
+      replace: true,
+    })
   }
-  className={`rounded-full px-8 py-1 transition-colors ${
-    view === "trends"
-      ? "bg-white/15 text-white"
-      : "text-white/55 hover:text-white/80"
-  }`}
->
-  Trends
-</button>
-
-<button
-  type="button"
-  onClick={() =>
-    navigate("/thousand-year-trust/archive", { replace: true })
-  }
-  className={`rounded-full px-8 py-1 transition-colors ${
-    view === "archive"
-      ? "bg-white/15 text-white"
-      : "text-white/55 hover:text-white/80"
-  }`}
->
-  Archive
-</button>
-
-
-</div>
-
-{view === "feed" && (
-  <div className="md:absolute md:right-0">
-    <MonthSortControl
-      sortOrder={sortOrder}
-      onSortChange={setSortOrder}
-    />
-  </div>
-)}
-
-</div>
+/>
 
 
 {view === "trends" ? (
