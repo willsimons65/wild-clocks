@@ -1,148 +1,51 @@
+
 // src/pages/LittleKnepp.jsx
 
-import React, { useState, useEffect, useMemo } from "react";
-import { loadPhotoIndexForPlace, getLeadPhotoForSlot } from "@/services/photoService";
-
+import React, { useEffect } from "react";
 import Header from "@/components/layout/Header";
-import MonthBlock from "@/components/layout/MonthBlock";
 
-import { loadWeatherSpreadsheet } from "@/utils/loadSpreadsheet";
-import { groupByMonth } from "@/utils/charts";
-
-import littleKneppClimate from "@/data/aggregates/little-knepp.json";
-import littleKneppRainfallDaily from "@/data/little-knepp/aggregates/little-knepp-rainfall-daily.json";
-
-export default function LittleKnepp({
-  year,
-  setYear,
-  place,
-  setPlace,
-}) {
+export default function LittleKnepp({ place, setPlace }) {
 
   useEffect(() => {
     setPlace("little-knepp");
   }, [setPlace]);
 
-  const [weather, setWeather] = useState(null);
-
-  // rest of your logic
-
-  const [metric, setMetric] = useState("temperature");
-
-  const [allYearsData, setAllYearsData] = useState(null);
-
-  const allDailyRows = useMemo(() => {
-  if (!allYearsData) return [];
-  return Object.values(allYearsData).flatMap((byMonth) =>
-    Object.values(byMonth).flat()
-  );
-  }, [allYearsData]);
-
-  const [fade, setFade] = useState(false);
-
-  const months = useMemo(
-    () => [
-      "January","February","March","April","May","June",
-      "July","August","September","October","November","December"
-    ],
-    []
-  );
-
-  // -------------------------------
-  // Load dataset once on mount
-  // -------------------------------
-  useEffect(() => {
-    async function load() {
-      const CSV_URL =
-        "https://docs.google.com/spreadsheets/d/e/2PACX-1vSmWrUW53NZXXPO-67eWAxOAqLBXWhVWb3ftNZipsVymsl7iapTucavMLurhwQgGwhXmu4quk2Av0mm/pub?output=csv";
-
-      const rows = await loadWeatherSpreadsheet(CSV_URL);
-
-      const byYear = {};
-
-      for (const row of rows) {
-        // Use LITTLE KNEPP consistently
-        if (row.place.toLowerCase() !== "little knepp") continue;
-
-        const yr = Number(row.year);
-        if (!byYear[yr]) byYear[yr] = [];
-        byYear[yr].push(row);
-      }
-
-      // Group by month once
-      Object.keys(byYear).forEach((yr) => {
-        byYear[yr] = groupByMonth(byYear[yr]);
-      });
-
-      setAllYearsData(byYear);
-      setWeather(byYear[year] || {});
-    }
-
-    load();
-  }, []);
-
-  // -------------------------------
-  // Switch year with fade animation
-  // -------------------------------
-  useEffect(() => {
-    if (!allYearsData) return;
-
-    setFade(true);
-
-    const timeout = setTimeout(() => {
-      setWeather(allYearsData[year] || {});
-      setFade(false);
-    }, 300); // match CSS transition
-
-    return () => clearTimeout(timeout);
-  }, [year, allYearsData]);
-
-  // -------------------------------
-  // Loading screen
-  // -------------------------------
-  if (!weather) {
-    return (
-      <div className="min-h-screen bg-[#1E1E1E] text-white flex items-center justify-center">
-        Loading Little Knepp data…
-      </div>
-    );
-  }
-
-  // -------------------------------
-  // Render page
-  // -------------------------------
   return (
     <div className="min-h-screen bg-[#1E1E1E] text-white">
+
       <Header
         place={place}
         setPlace={setPlace}
-        year={year}
-        setYear={setYear}
-        metric={metric}
-        setMetric={setMetric}
+        showObservationControls={false}
       />
 
-      <div className={`transition-opacity duration-300 ${fade ? "opacity-0" : "opacity-100"}`}>
-        <div className="max-w-[1200px] mx-auto p-6 space-y-8">
+      <main className="px-6 pt-24 md:pt-48">
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
-            {months.map((month) => (
-<MonthBlock
-  key={month}
-  month={month}
-  year={year}
-  place="littleknepp"
-  metric={metric}
-  data={weather[month]}
-  fullData={allDailyRows}
-  temperatureData={littleKneppClimate}
-  rainfallDailyData={littleKneppRainfallDaily}
-/>
-            ))}
-          </div>
+        <div className="max-w-[650px] mx-auto text-center text-base md:text-xl leading-6 space-y-8">
+
+          <p>
+            Little Knepp was one of the original Wild Clocks
+            observation sites and played an important role in
+            the development of the project.
+          </p>
+
+          <p>
+            As Wild Clocks has evolved to focus on Britain's
+            woodlands, active observations at Little Knepp
+            have concluded. The photographic and environmental
+            records collected during its observation period
+            have been preserved as part of the project's
+            historical archive.
+          </p>
+
         </div>
-      </div>
+
+      </main>
+
     </div>
   );
 }
+
+
+
 

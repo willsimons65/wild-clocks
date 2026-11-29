@@ -34,13 +34,15 @@ export default function App() {
   });
 
   const [place, setPlace] = useState(() => {
-    return localStorage.getItem("wildclocks:place") || "little-knepp";
+    const stored = localStorage.getItem("wildclocks:place");
+
+    return stored && stored !== "little-knepp"
+      ? stored
+      : "appleton-woods";
   });
 
   const [metric, setMetric] = useState(() => {
-  return getDefaultMetricForPlace(
-    localStorage.getItem("wildclocks:place") || "little-knepp"
-  );
+    return getDefaultMetricForPlace(place);
   });
 
   const climateData =
@@ -86,12 +88,8 @@ export default function App() {
               path="/little-knepp"
               element={
                 <LittleKnepp
-                  year={year}
-                  setYear={setYear}
                   place="little-knepp"
                   setPlace={setPlace}
-                  metric={metric}
-                  setMetric={setMetric}
                 />
               }
             />
