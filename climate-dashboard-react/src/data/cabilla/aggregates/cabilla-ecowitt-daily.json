@@ -3292,546 +3292,546 @@
         "18": {
           "date": "2026-11-18",
           "outside": {
-            "meanTemp": null,
-            "maxTemp": null,
-            "minTemp": null,
-            "humidity": null,
-            "solarRadiation": null,
-            "maxSolarRadiation": null,
-            "observations": 0
+            "meanTemp": 9.67,
+            "maxTemp": 14.5,
+            "minTemp": 5.8,
+            "humidity": 89.7,
+            "solarRadiation": 22.5,
+            "maxSolarRadiation": 276.4,
+            "observations": 271
           },
           "underCanopy": {
-            "meanTemp": null,
-            "maxTemp": null,
-            "minTemp": null,
-            "humidity": null,
-            "observations": 0
+            "meanTemp": 9.35,
+            "maxTemp": 12.5,
+            "minTemp": 6.1,
+            "humidity": 93,
+            "observations": 273
           },
-          "rainfallMm": null,
+          "rainfallMm": 4.8,
           "soilMoisture": {
-            "mean": null,
-            "observations": 0,
-            "coveragePct": 0
+            "mean": 67.9,
+            "observations": 269,
+            "coveragePct": 93.4
           },
           "buffering": {
-            "canopyCooling": null,
-            "humidityDifference": null,
-            "eligible": false,
+            "canopyCooling": 2,
+            "humidityDifference": 5.1,
+            "eligible": true,
             "daytimeHumidity": {
-              "outside": null,
-              "underCanopy": null,
-              "outsideObservations": 0,
-              "canopyObservations": 0
+              "outside": 83.2,
+              "underCanopy": 88.3,
+              "outsideObservations": 92,
+              "canopyObservations": 92
             }
           },
           "coverage": {
             "expectedObservations": 288,
-            "stationPct": 0,
-            "canopyPct": 0,
+            "stationPct": 94.1,
+            "canopyPct": 94.8,
             "isPartialDay": false
           }
         },
         "19": {
           "date": "2026-11-19",
           "outside": {
-            "meanTemp": null,
-            "maxTemp": null,
-            "minTemp": null,
-            "humidity": null,
-            "solarRadiation": null,
-            "maxSolarRadiation": null,
-            "observations": 0
+            "meanTemp": 8.74,
+            "maxTemp": 12.8,
+            "minTemp": 6.4,
+            "humidity": 94.6,
+            "solarRadiation": 22.8,
+            "maxSolarRadiation": 353.8,
+            "observations": 286
           },
           "underCanopy": {
-            "meanTemp": null,
-            "maxTemp": null,
-            "minTemp": null,
-            "humidity": null,
-            "observations": 0
+            "meanTemp": 8.56,
+            "maxTemp": 11.6,
+            "minTemp": 6.7,
+            "humidity": 96.9,
+            "observations": 287
           },
-          "rainfallMm": null,
+          "rainfallMm": 20.6,
           "soilMoisture": {
-            "mean": null,
-            "observations": 0,
-            "coveragePct": 0
+            "mean": 70.8,
+            "observations": 197,
+            "coveragePct": 68.4
           },
           "buffering": {
-            "canopyCooling": null,
-            "humidityDifference": null,
+            "canopyCooling": 1.2,
+            "humidityDifference": 4.4,
             "eligible": false,
             "daytimeHumidity": {
-              "outside": null,
-              "underCanopy": null,
-              "outsideObservations": 0,
-              "canopyObservations": 0
+              "outside": 89.8,
+              "underCanopy": 94.2,
+              "outsideObservations": 94,
+              "canopyObservations": 95
             }
           },
           "coverage": {
             "expectedObservations": 288,
-            "stationPct": 0,
-            "canopyPct": 0,
+            "stationPct": 99.3,
+            "canopyPct": 99.7,
             "isPartialDay": false
           }
         },
         "20": {
           "date": "2026-11-20",
           "outside": {
-            "meanTemp": null,
-            "maxTemp": null,
-            "minTemp": null,
-            "humidity": null,
-            "solarRadiation": null,
-            "maxSolarRadiation": null,
-            "observations": 0
+            "meanTemp": 9.33,
+            "maxTemp": 15.2,
+            "minTemp": 7.1,
+            "humidity": 95.9,
+            "solarRadiation": 30.4,
+            "maxSolarRadiation": 294.7,
+            "observations": 282
           },
           "underCanopy": {
-            "meanTemp": null,
-            "maxTemp": null,
-            "minTemp": null,
-            "humidity": null,
-            "observations": 0
+            "meanTemp": 8.94,
+            "maxTemp": 11.5,
+            "minTemp": 7.2,
+            "humidity": 98.4,
+            "observations": 284
           },
-          "rainfallMm": null,
+          "rainfallMm": 22.7,
           "soilMoisture": {
-            "mean": null,
-            "observations": 0,
-            "coveragePct": 0
+            "mean": 73.6,
+            "observations": 282,
+            "coveragePct": 97.9
           },
           "buffering": {
-            "canopyCooling": null,
-            "humidityDifference": null,
-            "eligible": false,
+            "canopyCooling": 3.7,
+            "humidityDifference": 6.3,
+            "eligible": true,
             "daytimeHumidity": {
-              "outside": null,
-              "underCanopy": null,
-              "outsideObservations": 0,
-              "canopyObservations": 0
+              "outside": 90.9,
+              "underCanopy": 97.2,
+              "outsideObservations": 93,
+              "canopyObservations": 93
             }
           },
           "coverage": {
             "expectedObservations": 288,
-            "stationPct": 0,
-            "canopyPct": 0,
+            "stationPct": 97.9,
+            "canopyPct": 98.6,
             "isPartialDay": false
           }
         },
         "21": {
           "date": "2026-11-21",
           "outside": {
-            "meanTemp": null,
-            "maxTemp": null,
-            "minTemp": null,
-            "humidity": null,
-            "solarRadiation": null,
-            "maxSolarRadiation": null,
-            "observations": 0
+            "meanTemp": 9.11,
+            "maxTemp": 13.5,
+            "minTemp": 5.5,
+            "humidity": 93.6,
+            "solarRadiation": 22.4,
+            "maxSolarRadiation": 330.4,
+            "observations": 280
           },
           "underCanopy": {
-            "meanTemp": null,
-            "maxTemp": null,
-            "minTemp": null,
-            "humidity": null,
-            "observations": 0
+            "meanTemp": 8.77,
+            "maxTemp": 12,
+            "minTemp": 5.7,
+            "humidity": 97.3,
+            "observations": 284
           },
-          "rainfallMm": null,
+          "rainfallMm": 0,
           "soilMoisture": {
-            "mean": null,
-            "observations": 0,
-            "coveragePct": 0
+            "mean": 66.2,
+            "observations": 267,
+            "coveragePct": 92.7
           },
           "buffering": {
-            "canopyCooling": null,
-            "humidityDifference": null,
-            "eligible": false,
+            "canopyCooling": 1.5,
+            "humidityDifference": 7.5,
+            "eligible": true,
             "daytimeHumidity": {
-              "outside": null,
-              "underCanopy": null,
-              "outsideObservations": 0,
-              "canopyObservations": 0
+              "outside": 87.8,
+              "underCanopy": 95.3,
+              "outsideObservations": 91,
+              "canopyObservations": 94
             }
           },
           "coverage": {
             "expectedObservations": 288,
-            "stationPct": 0,
-            "canopyPct": 0,
+            "stationPct": 97.2,
+            "canopyPct": 98.6,
             "isPartialDay": false
           }
         },
         "22": {
           "date": "2026-11-22",
           "outside": {
-            "meanTemp": null,
-            "maxTemp": null,
-            "minTemp": null,
-            "humidity": null,
-            "solarRadiation": null,
-            "maxSolarRadiation": null,
-            "observations": 0
+            "meanTemp": 9.31,
+            "maxTemp": 9.8,
+            "minTemp": 8.7,
+            "humidity": 98,
+            "solarRadiation": 4.9,
+            "maxSolarRadiation": 29.1,
+            "observations": 284
           },
           "underCanopy": {
-            "meanTemp": null,
-            "maxTemp": null,
-            "minTemp": null,
-            "humidity": null,
-            "observations": 0
+            "meanTemp": 9.11,
+            "maxTemp": 9.5,
+            "minTemp": 8.4,
+            "humidity": 99,
+            "observations": 286
           },
-          "rainfallMm": null,
+          "rainfallMm": 66.2,
           "soilMoisture": {
-            "mean": null,
-            "observations": 0,
-            "coveragePct": 0
+            "mean": 74.9,
+            "observations": 284,
+            "coveragePct": 98.6
           },
           "buffering": {
-            "canopyCooling": null,
-            "humidityDifference": null,
-            "eligible": false,
+            "canopyCooling": 0.3,
+            "humidityDifference": 1.1,
+            "eligible": true,
             "daytimeHumidity": {
-              "outside": null,
-              "underCanopy": null,
-              "outsideObservations": 0,
-              "canopyObservations": 0
+              "outside": 97.9,
+              "underCanopy": 99,
+              "outsideObservations": 94,
+              "canopyObservations": 95
             }
           },
           "coverage": {
             "expectedObservations": 288,
-            "stationPct": 0,
-            "canopyPct": 0,
+            "stationPct": 98.6,
+            "canopyPct": 99.3,
             "isPartialDay": false
           }
         },
         "23": {
           "date": "2026-11-23",
           "outside": {
-            "meanTemp": null,
-            "maxTemp": null,
-            "minTemp": null,
-            "humidity": null,
-            "solarRadiation": null,
-            "maxSolarRadiation": null,
-            "observations": 0
+            "meanTemp": 8.94,
+            "maxTemp": 12.5,
+            "minTemp": 5.7,
+            "humidity": 96.4,
+            "solarRadiation": 24.7,
+            "maxSolarRadiation": 308.1,
+            "observations": 279
           },
           "underCanopy": {
-            "meanTemp": null,
-            "maxTemp": null,
-            "minTemp": null,
-            "humidity": null,
-            "observations": 0
+            "meanTemp": 8.69,
+            "maxTemp": 10.8,
+            "minTemp": 6.1,
+            "humidity": 98.3,
+            "observations": 281
           },
-          "rainfallMm": null,
+          "rainfallMm": 1.3,
           "soilMoisture": {
-            "mean": null,
-            "observations": 0,
-            "coveragePct": 0
+            "mean": 70.5,
+            "observations": 212,
+            "coveragePct": 73.6
           },
           "buffering": {
-            "canopyCooling": null,
-            "humidityDifference": null,
+            "canopyCooling": 1.7,
+            "humidityDifference": 4.8,
             "eligible": false,
             "daytimeHumidity": {
-              "outside": null,
-              "underCanopy": null,
-              "outsideObservations": 0,
-              "canopyObservations": 0
+              "outside": 92.3,
+              "underCanopy": 97.1,
+              "outsideObservations": 94,
+              "canopyObservations": 95
             }
           },
           "coverage": {
             "expectedObservations": 288,
-            "stationPct": 0,
-            "canopyPct": 0,
+            "stationPct": 96.9,
+            "canopyPct": 97.6,
             "isPartialDay": false
           }
         },
         "24": {
           "date": "2026-11-24",
           "outside": {
-            "meanTemp": null,
-            "maxTemp": null,
-            "minTemp": null,
-            "humidity": null,
-            "solarRadiation": null,
-            "maxSolarRadiation": null,
-            "observations": 0
+            "meanTemp": 9.91,
+            "maxTemp": 11,
+            "minTemp": 7.9,
+            "humidity": 95,
+            "solarRadiation": 6.6,
+            "maxSolarRadiation": 40.8,
+            "observations": 287
           },
           "underCanopy": {
-            "meanTemp": null,
-            "maxTemp": null,
-            "minTemp": null,
-            "humidity": null,
-            "observations": 0
+            "meanTemp": 9.64,
+            "maxTemp": 10.8,
+            "minTemp": 7.5,
+            "humidity": 97.5,
+            "observations": 288
           },
-          "rainfallMm": null,
+          "rainfallMm": 18.3,
           "soilMoisture": {
-            "mean": null,
-            "observations": 0,
-            "coveragePct": 0
+            "mean": 72.1,
+            "observations": 286,
+            "coveragePct": 99.3
           },
           "buffering": {
-            "canopyCooling": null,
-            "humidityDifference": null,
-            "eligible": false,
+            "canopyCooling": 0.2,
+            "humidityDifference": 3.1,
+            "eligible": true,
             "daytimeHumidity": {
-              "outside": null,
-              "underCanopy": null,
-              "outsideObservations": 0,
-              "canopyObservations": 0
+              "outside": 94.7,
+              "underCanopy": 97.8,
+              "outsideObservations": 96,
+              "canopyObservations": 96
             }
           },
           "coverage": {
             "expectedObservations": 288,
-            "stationPct": 0,
-            "canopyPct": 0,
+            "stationPct": 99.7,
+            "canopyPct": 100,
             "isPartialDay": false
           }
         },
         "25": {
           "date": "2026-11-25",
           "outside": {
-            "meanTemp": null,
-            "maxTemp": null,
-            "minTemp": null,
-            "humidity": null,
-            "solarRadiation": null,
-            "maxSolarRadiation": null,
-            "observations": 0
+            "meanTemp": 4.75,
+            "maxTemp": 8,
+            "minTemp": 0.6,
+            "humidity": 89.6,
+            "solarRadiation": 17.6,
+            "maxSolarRadiation": 255.5,
+            "observations": 277
           },
           "underCanopy": {
-            "meanTemp": null,
-            "maxTemp": null,
-            "minTemp": null,
-            "humidity": null,
-            "observations": 0
+            "meanTemp": 4.51,
+            "maxTemp": 7.5,
+            "minTemp": 0.8,
+            "humidity": 95.6,
+            "observations": 280
           },
-          "rainfallMm": null,
+          "rainfallMm": 0,
           "soilMoisture": {
-            "mean": null,
-            "observations": 0,
-            "coveragePct": 0
+            "mean": 66.1,
+            "observations": 278,
+            "coveragePct": 96.5
           },
           "buffering": {
-            "canopyCooling": null,
-            "humidityDifference": null,
-            "eligible": false,
+            "canopyCooling": 0.5,
+            "humidityDifference": 8.3,
+            "eligible": true,
             "daytimeHumidity": {
-              "outside": null,
-              "underCanopy": null,
-              "outsideObservations": 0,
-              "canopyObservations": 0
+              "outside": 86.4,
+              "underCanopy": 94.7,
+              "outsideObservations": 94,
+              "canopyObservations": 95
             }
           },
           "coverage": {
             "expectedObservations": 288,
-            "stationPct": 0,
-            "canopyPct": 0,
+            "stationPct": 96.2,
+            "canopyPct": 97.2,
             "isPartialDay": false
           }
         },
         "26": {
           "date": "2026-11-26",
           "outside": {
-            "meanTemp": null,
-            "maxTemp": null,
-            "minTemp": null,
-            "humidity": null,
-            "solarRadiation": null,
-            "maxSolarRadiation": null,
-            "observations": 0
+            "meanTemp": 3.71,
+            "maxTemp": 7.8,
+            "minTemp": -1.7,
+            "humidity": 94.2,
+            "solarRadiation": 17.5,
+            "maxSolarRadiation": 130.5,
+            "observations": 284
           },
           "underCanopy": {
-            "meanTemp": null,
-            "maxTemp": null,
-            "minTemp": null,
-            "humidity": null,
-            "observations": 0
+            "meanTemp": 3.67,
+            "maxTemp": 7.6,
+            "minTemp": -1.3,
+            "humidity": 97.6,
+            "observations": 285
           },
-          "rainfallMm": null,
+          "rainfallMm": 0.1,
           "soilMoisture": {
-            "mean": null,
-            "observations": 0,
-            "coveragePct": 0
+            "mean": 63.7,
+            "observations": 264,
+            "coveragePct": 91.7
           },
           "buffering": {
-            "canopyCooling": null,
-            "humidityDifference": null,
-            "eligible": false,
+            "canopyCooling": 0.2,
+            "humidityDifference": 4.8,
+            "eligible": true,
             "daytimeHumidity": {
-              "outside": null,
-              "underCanopy": null,
-              "outsideObservations": 0,
-              "canopyObservations": 0
+              "outside": 93,
+              "underCanopy": 97.8,
+              "outsideObservations": 94,
+              "canopyObservations": 95
             }
           },
           "coverage": {
             "expectedObservations": 288,
-            "stationPct": 0,
-            "canopyPct": 0,
+            "stationPct": 98.6,
+            "canopyPct": 99,
             "isPartialDay": false
           }
         },
         "27": {
           "date": "2026-11-27",
           "outside": {
-            "meanTemp": null,
-            "maxTemp": null,
-            "minTemp": null,
-            "humidity": null,
-            "solarRadiation": null,
-            "maxSolarRadiation": null,
-            "observations": 0
+            "meanTemp": 7.87,
+            "maxTemp": 14.2,
+            "minTemp": 3.4,
+            "humidity": 95.5,
+            "solarRadiation": 25.6,
+            "maxSolarRadiation": 259,
+            "observations": 281
           },
           "underCanopy": {
-            "meanTemp": null,
-            "maxTemp": null,
-            "minTemp": null,
-            "humidity": null,
-            "observations": 0
+            "meanTemp": 7.66,
+            "maxTemp": 10.7,
+            "minTemp": 3.9,
+            "humidity": 98.5,
+            "observations": 285
           },
-          "rainfallMm": null,
+          "rainfallMm": 9.9,
           "soilMoisture": {
-            "mean": null,
-            "observations": 0,
-            "coveragePct": 0
+            "mean": 68.4,
+            "observations": 158,
+            "coveragePct": 54.9
           },
           "buffering": {
-            "canopyCooling": null,
-            "humidityDifference": null,
+            "canopyCooling": 3.5,
+            "humidityDifference": 7,
             "eligible": false,
             "daytimeHumidity": {
-              "outside": null,
-              "underCanopy": null,
-              "outsideObservations": 0,
-              "canopyObservations": 0
+              "outside": 91.2,
+              "underCanopy": 98.2,
+              "outsideObservations": 94,
+              "canopyObservations": 95
             }
           },
           "coverage": {
             "expectedObservations": 288,
-            "stationPct": 0,
-            "canopyPct": 0,
+            "stationPct": 97.6,
+            "canopyPct": 99,
             "isPartialDay": false
           }
         },
         "28": {
           "date": "2026-11-28",
           "outside": {
-            "meanTemp": null,
-            "maxTemp": null,
-            "minTemp": null,
-            "humidity": null,
-            "solarRadiation": null,
-            "maxSolarRadiation": null,
-            "observations": 0
+            "meanTemp": 9.04,
+            "maxTemp": 12.5,
+            "minTemp": 3.7,
+            "humidity": 98.9,
+            "solarRadiation": 5.7,
+            "maxSolarRadiation": 86.9,
+            "observations": 282
           },
           "underCanopy": {
-            "meanTemp": null,
-            "maxTemp": null,
-            "minTemp": null,
-            "humidity": null,
-            "observations": 0
+            "meanTemp": 9.01,
+            "maxTemp": 12.4,
+            "minTemp": 4.1,
+            "humidity": 99,
+            "observations": 283
           },
-          "rainfallMm": null,
+          "rainfallMm": 11.7,
           "soilMoisture": {
-            "mean": null,
-            "observations": 0,
-            "coveragePct": 0
+            "mean": 71.6,
+            "observations": 212,
+            "coveragePct": 73.6
           },
           "buffering": {
-            "canopyCooling": null,
-            "humidityDifference": null,
+            "canopyCooling": 0.1,
+            "humidityDifference": 0,
             "eligible": false,
             "daytimeHumidity": {
-              "outside": null,
-              "underCanopy": null,
-              "outsideObservations": 0,
-              "canopyObservations": 0
+              "outside": 99,
+              "underCanopy": 99,
+              "outsideObservations": 96,
+              "canopyObservations": 96
             }
           },
           "coverage": {
             "expectedObservations": 288,
-            "stationPct": 0,
-            "canopyPct": 0,
+            "stationPct": 97.9,
+            "canopyPct": 98.3,
             "isPartialDay": false
           }
         },
         "29": {
           "date": "2026-11-29",
           "outside": {
-            "meanTemp": null,
-            "maxTemp": null,
-            "minTemp": null,
-            "humidity": null,
-            "solarRadiation": null,
-            "maxSolarRadiation": null,
-            "observations": 0
+            "meanTemp": 7.5,
+            "maxTemp": 13.3,
+            "minTemp": 2,
+            "humidity": 94.6,
+            "solarRadiation": 18.9,
+            "maxSolarRadiation": 276.3,
+            "observations": 284
           },
           "underCanopy": {
-            "meanTemp": null,
-            "maxTemp": null,
-            "minTemp": null,
-            "humidity": null,
-            "observations": 0
+            "meanTemp": 7.35,
+            "maxTemp": 11.4,
+            "minTemp": 2.9,
+            "humidity": 97.1,
+            "observations": 286
           },
-          "rainfallMm": null,
+          "rainfallMm": 0.1,
           "soilMoisture": {
-            "mean": null,
-            "observations": 0,
-            "coveragePct": 0
+            "mean": 65.9,
+            "observations": 35,
+            "coveragePct": 12.2
           },
           "buffering": {
-            "canopyCooling": null,
-            "humidityDifference": null,
+            "canopyCooling": 1.9,
+            "humidityDifference": 6.3,
             "eligible": false,
             "daytimeHumidity": {
-              "outside": null,
-              "underCanopy": null,
-              "outsideObservations": 0,
-              "canopyObservations": 0
+              "outside": 87.3,
+              "underCanopy": 93.6,
+              "outsideObservations": 95,
+              "canopyObservations": 96
             }
           },
           "coverage": {
             "expectedObservations": 288,
-            "stationPct": 0,
-            "canopyPct": 0,
+            "stationPct": 98.6,
+            "canopyPct": 99.3,
             "isPartialDay": false
           }
         },
         "30": {
           "date": "2026-11-30",
           "outside": {
-            "meanTemp": null,
-            "maxTemp": null,
-            "minTemp": null,
-            "humidity": null,
-            "solarRadiation": null,
-            "maxSolarRadiation": null,
-            "observations": 0
+            "meanTemp": 10.89,
+            "maxTemp": 12,
+            "minTemp": 8.9,
+            "humidity": 98.2,
+            "solarRadiation": 5.4,
+            "maxSolarRadiation": 55.8,
+            "observations": 285
           },
           "underCanopy": {
-            "meanTemp": null,
-            "maxTemp": null,
-            "minTemp": null,
-            "humidity": null,
-            "observations": 0
+            "meanTemp": 10.79,
+            "maxTemp": 11.7,
+            "minTemp": 9,
+            "humidity": 98.7,
+            "observations": 286
           },
-          "rainfallMm": null,
+          "rainfallMm": 18.4,
           "soilMoisture": {
-            "mean": null,
-            "observations": 0,
-            "coveragePct": 0
+            "mean": 69.5,
+            "observations": 244,
+            "coveragePct": 84.7
           },
           "buffering": {
-            "canopyCooling": null,
-            "humidityDifference": null,
-            "eligible": false,
+            "canopyCooling": 0.3,
+            "humidityDifference": 1,
+            "eligible": true,
             "daytimeHumidity": {
-              "outside": null,
-              "underCanopy": null,
-              "outsideObservations": 0,
-              "canopyObservations": 0
+              "outside": 97,
+              "underCanopy": 98,
+              "outsideObservations": 93,
+              "canopyObservations": 94
             }
           },
           "coverage": {
             "expectedObservations": 288,
-            "stationPct": 0,
-            "canopyPct": 0,
+            "stationPct": 99,
+            "canopyPct": 99.3,
             "isPartialDay": false
           }
         }

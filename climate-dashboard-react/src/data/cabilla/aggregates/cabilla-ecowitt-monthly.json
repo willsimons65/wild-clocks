@@ -75,32 +75,32 @@
       "11": {
         "days": 30,
         "buffering": {
-          "canopyCooling": 1.4,
-          "humidityDifference": 7,
-          "soilMoisture": 59.2,
-          "days": 13
+          "canopyCooling": 1.3,
+          "humidityDifference": 6.1,
+          "soilMoisture": 63,
+          "days": 21
         },
         "outside": {
-          "meanTemp": 7.9,
+          "meanTemp": 8.1,
           "maxTemp": 16.3,
           "minTemp": -3.2,
-          "humidity": 87.5,
-          "observations": 4871,
-          "solarRadiation": 29.7,
+          "humidity": 90.7,
+          "observations": 8533,
+          "solarRadiation": 24.4,
           "maxSolarRadiation": 391.9
         },
         "underCanopy": {
-          "meanTemp": 7.5,
+          "meanTemp": 7.8,
           "maxTemp": 13.5,
           "minTemp": -2.6,
-          "humidity": 91.8,
-          "observations": 4880
+          "humidity": 94.2,
+          "observations": 8568
         },
-        "rainfallMm": null,
+        "rainfallMm": 253.8,
         "coverage": {
           "expectedObservations": 8640,
-          "outsideObservations": 4871,
-          "canopyObservations": 4880,
+          "outsideObservations": 8533,
+          "canopyObservations": 8568,
           "partialDays": 0
         }
       }
