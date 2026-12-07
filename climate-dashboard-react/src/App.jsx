@@ -17,6 +17,7 @@ import About from "@/pages/About";
 import FieldNotes from "@/pages/FieldNotes";
 import InsightsPage from "@/components/insights/InsightsPage";
 import PhotoViewer from "@/pages/PhotoViewer";
+import GalleryPage from "@/pages/GalleryPage";
 
 import {
   isMetricAvailable,
@@ -104,6 +105,16 @@ export default function App() {
                   setPlace={setPlace}
                   metric={metric}
                   setMetric={setMetric}
+                />
+              }
+            />
+
+            <Route
+              path="/thousand-year-trust/gallery"
+              element={
+                <GalleryPage
+                  place="thousand-year-trust"
+                  setPlace={setPlace}
                 />
               }
             />

@@ -1,5 +1,4 @@
-
- // src/components/layout/Header.jsx
+// src/components/layout/Header.jsx
 
 import { ArrowLeft } from "lucide-react";
 import { useNavigate, useLocation } from "react-router-dom";
@@ -8,6 +7,7 @@ import YearSelector from "@/components/ui/YearSelector";
 import MetricSelector from "@/components/ui/MetricSelector";
 import InfoTooltip from "@/components/ui/tooltip/InfoTooltip";
 import ViewToggle from "@/components/layout/ViewToggle";
+import GalleryIcon from "@/images/assets/gallery-1.svg";
 import NavPill from "@/components/ui/NavPill";
 import { places } from "@/data/places";
 
@@ -19,6 +19,7 @@ export default function Header({
   metric,
   setMetric,
   showObservationControls = true,
+  showGalleryLink = false,
 }) {
   const navigate = useNavigate();
   const location = useLocation();
@@ -30,6 +31,11 @@ export default function Header({
 
   function handleBack() {
     const pathname = location.pathname;
+
+    if (pathname === "/thousand-year-trust/gallery") {
+      navigate("/thousand-year-trust");
+      return;
+    }
 
     const isPlacePage = places.some(
       (p) => pathname === `/${p.slug}`
@@ -95,32 +101,63 @@ export default function Header({
             </div>
           </div>
 
-          {/* RIGHT — Observation controls */}
+          {/* RIGHT — Gallery and observation controls */}
 
-          {showObservationControls && (
-            <div className="flex items-center gap-3 shrink-0">
-              <YearSelector
-                years={years}
-                selectedYear={year}
-                onYearChange={setYear}
-                compact
-              />
+          <div className="flex items-center gap-3 shrink-0">
 
-              <div className="hidden md:block">
-                {viewMode === "insights" ? (
-                  <InfoTooltip
-                    content="In Insights, metrics are viewed together rather than individually."
-                    maxWidth="260px"
-                    hideIcon
-                  >
-                    {metricControl}
-                  </InfoTooltip>
-                ) : (
-                  metricControl
-                )}
-              </div>
+          {showGalleryLink && (
+            <div className="mr-2">
+              <NavPill
+                onClick={() => navigate("/thousand-year-trust/gallery")}
+                ariaLabel="Open Cabilla gallery"
+              >
+                <img
+                  src={GalleryIcon}
+                  alt=""
+                  aria-hidden="true"
+                  className="w-4 h-4 mr-1"
+                />
+
+                <span className="hidden sm:inline">
+                  Gallery
+                </span>
+
+                <span
+                  aria-hidden="true"
+                  className="hidden sm:inline text-[1.5em] leading-none"
+                >
+                  ›
+                </span>
+              </NavPill>
             </div>
           )}
+
+            {showObservationControls && (
+              <>
+                <YearSelector
+                  years={years}
+                  selectedYear={year}
+                  onYearChange={setYear}
+                  compact
+                />
+
+                <div className="hidden md:block">
+                  {viewMode === "insights" ? (
+                    <InfoTooltip
+                      content="In Insights, metrics are viewed together rather than individually."
+                      maxWidth="260px"
+                      hideIcon
+                    >
+                      {metricControl}
+                    </InfoTooltip>
+                  ) : (
+                    metricControl
+                  )}
+                </div>
+              </>
+            )}
+
+          </div>
         </div>
 
         {/* ROW B — Mobile controls */}

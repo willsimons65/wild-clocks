@@ -1,0 +1,19 @@
+@keyframes gallery-photo-fade {
+  from {
+    opacity: 0.3;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.gallery-photo-fade {
+  animation: gallery-photo-fade 400ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-photo-fade {
+    animation: none;
+  }
+}

@@ -247,6 +247,7 @@ const renderMonthBlock = (month, section = "all") => {
         metric={metric}
         setMetric={setMetric}
         showObservationControls={false}
+        showGalleryLink
       />
 
       <main className="max-w-[1200px] mx-auto p-6 space-y-8">
