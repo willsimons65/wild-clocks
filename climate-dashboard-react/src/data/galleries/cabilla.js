@@ -52,7 +52,7 @@ const photoMetadata = {
 
     "09": {
     alt: "Gnarled oaks form an overarching summer canopy above an unbroken carpet of ferns",
-    caption: "Rising through the woodland toward the tor, gnarled oaks form an ooverarching canopy above a dense carpet of ferns — an iconic expression of the shaded, high-humidity microclimate that defines this temperate rainforest.",
+    caption: "Rising through the woodland toward the tor, gnarled oaks form an overarching canopy above a dense carpet of ferns — an iconic expression of the shaded, high-humidity microclimate that defines Cabilla.",
     photographer: "Will Simons",
   },
 
