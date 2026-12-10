@@ -28,8 +28,8 @@ const photoMetadata = {
 
     "05": {
     alt: "Looking down across the wooded valley in spring",
-    caption: "Early-leafing trees create a patchwork of spring green, while moss-draped Atlantic oaks remain in the early stages of budburst.",
-    photographer: "Wild Clocks",
+    caption: "Spore-bearing mosses, foliose lichens and a young polypody fern share a moisture-rich habitat on a tree branch beneath the summer canopy.",
+    photographer: "Eloise Evans@TYT",
   },
 
     "06": {
@@ -47,7 +47,7 @@ const photoMetadata = {
     "08": {
     alt: "Evergreen common polypody ferns root directly into thick moss",
     caption: "Evergreen common polypody ferns grow directly from thick cushions of moss along the branches of a mature oak.",
-    photographer: "Wild Clocks",
+    photographer: "Eloise Evans@TYT",
   },
 
     "09": {
@@ -81,8 +81,8 @@ const photoMetadata = {
   },
 
     "14": {
-    alt: "Early spring light filters through oak stems",
-    caption: "Early spring sunlight reaches the woodland floor through bare oak branches, before emerging leaves close the canopy.",
+    alt: "Looking down across the wooded valley in spring",
+    caption: "Early-leafing trees create a patchwork of spring green, while moss-draped Atlantic oaks remain in the early stages of budburst.",
     photographer: "Wild Clocks",
   },
 };
