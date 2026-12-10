@@ -223,5 +223,13 @@
     "month": 12,
     "slot": 1,
     "url": "/cabilla/2026/12-december/slot-1.webp"
+  },
+  {
+    "id": "cabilla-2026-12-slot-2",
+    "place": "cabilla",
+    "year": 2026,
+    "month": 12,
+    "slot": 2,
+    "url": "/cabilla/2026/12-december/slot-2.webp"
   }
 ]
