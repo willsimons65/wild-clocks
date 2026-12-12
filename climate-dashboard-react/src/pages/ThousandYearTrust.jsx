@@ -274,10 +274,10 @@ const renderMonthBlock = (month, section = "all") => {
           <div
             className="
               min-[1100px]:sticky
-              min-[1100px]:top-[64px]
+              min-[1100px]:top-[68px]
               min-[1100px]:z-40
               bg-[#1E1E1E]
-              min-[1100px]:py-6
+              min-[1100px]:py-7
               min-[1100px]:mt-2
             "
           >
