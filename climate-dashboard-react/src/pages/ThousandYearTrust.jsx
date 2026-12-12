@@ -250,7 +250,7 @@ const renderMonthBlock = (month, section = "all") => {
         showGalleryLink
       />
 
-      <main className="max-w-[1200px] mx-auto p-6 space-y-8">
+      <main className="max-w-[1200px] mx-auto p-6 space-y-8 min-[1100px]:space-y-0">
 
         {/* HERO */}
         <SentinelBanner
@@ -269,33 +269,46 @@ const renderMonthBlock = (month, section = "all") => {
         ]}
         />
 
-<ObservationToolbar
-  place={place}
-  year={year}
-  setYear={setYear}
-  metric={metric}
-  setMetric={setMetric}
-  sortOrder={sortOrder}
-  setSortOrder={setSortOrder}
-  view={view}
-  onViewChange={(nextView) =>
-    navigate(`/thousand-year-trust/${nextView}`, {
-      replace: true,
-    })
-  }
-/>
+        {/* STICKY OBSERVATION TOOLBAR */}
 
+          <div
+            className="
+              min-[1100px]:sticky
+              min-[1100px]:top-[64px]
+              min-[1100px]:z-40
+              bg-[#1E1E1E]
+              min-[1100px]:py-6
+              min-[1100px]:mt-2
+            "
+          >
+            
+          <ObservationToolbar
+            place={place}
+            year={year}
+            setYear={setYear}
+            metric={metric}
+            setMetric={setMetric}
+            sortOrder={sortOrder}
+            setSortOrder={setSortOrder}
+            view={view}
+            onViewChange={(nextView) =>
+              navigate(`/thousand-year-trust/${nextView}`, {
+                replace: true,
+              })
+            }
+          />
+        </div>
 
-{view === "trends" ? (
-  <div>
-    <TrendsTabs
-      activeTab={trendsTab}
-      onTabChange={setTrendsTab}
-    />
+      {view === "trends" ? (
+        <div>
+          <TrendsTabs
+            activeTab={trendsTab}
+            onTabChange={setTrendsTab}
+          />
 
-    {trendsTab === "observations" && (
-      <div className="mt-8 space-y-8">
-        <ClimateEnvelopeCard
+          {trendsTab === "observations" && (
+            <div className="mt-8 space-y-8">
+              <ClimateEnvelopeCard
 
       placeName="Cabilla"
       baselineEnvelope={cabillaBaselineEnvelope}

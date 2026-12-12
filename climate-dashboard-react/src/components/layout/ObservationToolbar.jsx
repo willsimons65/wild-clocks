@@ -1,4 +1,3 @@
-
 // src/components/layout/ObservationToolbar.jsx
 
 import YearSelector from "@/components/ui/YearSelector";
