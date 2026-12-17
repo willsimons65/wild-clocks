@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import NavPill from "@/components/ui/NavPill";
+import FilterIcon from "@/images/assets/filter.svg";
 
 export default function MonthSortControl({
   sortOrder,
@@ -43,9 +44,6 @@ export default function MonthSortControl({
 
   return (
     <div className="flex items-center gap-3">
-      <span className="text-sm font-medium text-white/80">
-        Sort by:
-      </span>
 
       <div className="relative" ref={menuRef}>
         <NavPill
@@ -54,6 +52,13 @@ export default function MonthSortControl({
           ariaLabel={`Sort by: ${selectedLabel}`}
           className="min-w-[150px] !h-[32px]"
         >
+          <img
+            src={FilterIcon}
+            alt=""
+            aria-hidden="true"
+            className="w-3.5 h-3.5 mr-1 shrink-0"
+          />
+
           {selectedLabel}
         </NavPill>
 
