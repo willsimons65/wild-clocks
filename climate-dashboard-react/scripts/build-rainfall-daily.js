@@ -129,12 +129,18 @@ console.log(rows[0]);
     if (!place.includes(config.placeMatch)) continue;
 
     const parsedDate = parseDate(row);
-    const rainfall = Number(
-    row["Rainfall [mm]"] ?? row["Precipitation mm"]
-    );
 
-    if (!parsedDate || Number.isNaN(rainfall)) {
-    continue;
+    const rawRainfall =
+      row["Rainfall [mm]"] ?? row["Precipitation mm"];
+
+    if (rawRainfall == null || String(rawRainfall).trim() === "") {
+      continue;
+    }
+
+    const rainfall = Number(rawRainfall);
+
+    if (!parsedDate || !Number.isFinite(rainfall) || rainfall < 0) {
+      continue;
     }
 
     const { year, month, day } = parsedDate;
