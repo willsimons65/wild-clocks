@@ -1,6 +1,6 @@
 {
   "source": "Google Sheets",
-  "generatedAt": "2026-12-23T07:22:29.701Z",
+  "generatedAt": "2026-12-27T07:48:57.791Z",
   "units": {
     "rainfall": "mm"
   },
@@ -2734,6 +2734,22 @@
         "23": {
           "date": "2026-12-23",
           "rainfall": 1.4
+        },
+        "24": {
+          "date": "2026-12-24",
+          "rainfall": 2.4
+        },
+        "25": {
+          "date": "2026-12-25",
+          "rainfall": 2.9
+        },
+        "26": {
+          "date": "2026-12-26",
+          "rainfall": 13.1
+        },
+        "27": {
+          "date": "2026-12-27",
+          "rainfall": 3.5
         }
       }
     }
