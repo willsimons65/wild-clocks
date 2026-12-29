@@ -10,6 +10,7 @@ import Home from "@/pages/Home";
 import LittleKnepp from "@/pages/LittleKnepp";
 import AppletonWoods from "@/pages/AppletonWoods";
 import ThousandYearTrust from "@/pages/ThousandYearTrust";
+import CothillFen from "@/pages/CothillFen";
 import CabillaFutureHeatStressPrototype from "@/pages/prototypes/CabillaFutureHeatStressPrototype";
 import littleKneppClimate from "@/data/aggregates/little-knepp.json";
 import appletonWoodsClimate from "@/data/aggregates/appleton-woods.json";
@@ -118,6 +119,14 @@ export default function App() {
                 />
               }
             />
+
+            {/* Cothill Fen — local development only */}
+            {import.meta.env.DEV && (
+              <Route
+                path="/cothill-fen/:view?"
+                element={<CothillFen />}
+              />
+            )}
 
             <Route
               path="/thousand-year-trust/:view?"
