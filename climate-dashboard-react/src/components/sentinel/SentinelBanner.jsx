@@ -11,6 +11,7 @@ export default function SentinelBanner({
   description,
   tracking = [],
   image,
+  imagePosition = "center",
   ctaLabel,
   ctaHref,
 }) {
@@ -19,16 +20,16 @@ export default function SentinelBanner({
   return (
     <section
       className="relative overflow-hidden rounded-[22px] bg-neutral-900"
-      style={{
+        style={{
         backgroundImage: `url(${image})`,
         backgroundSize: "cover",
-        backgroundPosition: "center",
+        backgroundPosition: imagePosition,
       }}
     >
       {/* Overlay */}
       <div className="absolute inset-0 bg-black/35" />
 
-      <div className="relative z-10 px-6 py-10 text-center text-white sm:px-10 md:px-16 md:py-16">
+      <div className="relative z-10 px-6 py-10 text-center text-white sm:px-10 md:px-16 md:py-20">
         <h1 className="mx-auto max-w-5xl text-2xl font-medium leading-tight sm:text-4xl text-white/85 md:text-3xl">
           {title}
         </h1>

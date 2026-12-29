@@ -28,6 +28,7 @@ export default function ObservationToolbar({
   onViewChange,
   years = DEFAULT_YEARS,
   viewpointControl = null,
+  showMetricControl = true,
 }) {
   const isObservations = view === "feed";
 
@@ -106,13 +107,15 @@ export default function ObservationToolbar({
       >
         {isObservations && (
           <>
+          {showMetricControl && (
             <MetricSelector
               selected={metric}
               onChange={setMetric}
               place={place}
             />
+          )}
 
-            {viewpointControl}
+          {viewpointControl}
           </>
         )}
       </div>

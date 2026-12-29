@@ -20,6 +20,8 @@ export default function Header({
   setMetric,
   showObservationControls = true,
   showGalleryLink = false,
+  fixedPlaceLabel = null,
+  backTo = null,
 }) {
   const navigate = useNavigate();
   const location = useLocation();
@@ -30,7 +32,12 @@ export default function Header({
   const SHOW_VIEW_TOGGLE = false;
 
   function handleBack() {
-    const pathname = location.pathname;
+    if (backTo) {
+      navigate(backTo);
+      return;
+    }
+
+  const pathname = location.pathname;
 
     if (pathname === "/thousand-year-trust/gallery") {
       navigate("/thousand-year-trust");
@@ -92,11 +99,17 @@ export default function Header({
             </NavPill>
 
             <div className="min-w-0 flex-1 flex items-center">
+            {fixedPlaceLabel ? (
+              <span className="text-sm font-medium truncate">
+                {fixedPlaceLabel}
+              </span>
+            ) : (
               <PlaceSelector
                 place={place}
                 setPlace={setPlace}
                 className="min-w-0 max-w-[16ch] md:max-w-none"
               />
+            )}
             </div>
           </div>
 
