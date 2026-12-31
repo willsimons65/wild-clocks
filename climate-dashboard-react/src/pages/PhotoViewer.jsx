@@ -16,7 +16,9 @@ import {
 } from "@/utils/queryState";
 
 import { MONTH_NAMES } from "@/constants/months";
-import { PHOTO_MANIFESTS } from "@/data/photos/manifests";
+import { getPhotoManifest } from "@/data/photos/manifests";
+import { OBSERVATION_POINTS_BY_PLACE } from "@/config/observationPoints";
+import ObservationPointLabel from "@/components/photos/viewer/ObservationPointLabel";
 
 function normalizePlaceSlug(raw) {
   if (!raw) return null;
@@ -42,6 +44,11 @@ const PLACE_META = {
     feedPath: "/thousand-year-trust",
     manifestPlace: "cabilla",
   },
+    "cothill-fen": {
+    title: "Cothill Fen",
+    feedPath: "/cothill-fen",
+    manifestPlace: "cothill-fen",
+  },
 };
 
 export default function PhotoViewer() {
@@ -60,13 +67,36 @@ export default function PhotoViewer() {
 
   const manifestPlace = placeMeta.manifestPlace || place;
 
+  const manifestOnly = place === "cothill-fen";
+
+  const requestedPoint =
+    searchParams.get("observationPoint");
+
+  const selectedPoint =
+    OBSERVATION_POINTS_BY_PLACE[place]?.find(
+      (point) =>
+        point.id === requestedPoint &&
+        point.available !== false
+    );
+
+  const observationPoint = selectedPoint?.id ?? null;
+
+  const observationPointLabel =
+    selectedPoint?.label ?? null;
+
   const manifestPhotos = useMemo(() => {
-    return PHOTO_MANIFESTS[manifestPlace]?.[year] || [];
-  }, [manifestPlace, year]);
+  return getPhotoManifest({
+    place: manifestPlace,
+    year,
+    observationPoint,
+  });
+  }, [manifestPlace, year, observationPoint]);
 
   const monthPhotos = useMemo(() => {
     if (monthIndex < 0) return [];
-    return manifestPhotos.filter((p) => p.month === monthIndex + 1);
+    return manifestPhotos.filter(
+      (p) => Number(p.month) === monthIndex + 1
+    );
   }, [manifestPhotos, monthIndex]);
 
   // -----------------------------
@@ -88,6 +118,21 @@ export default function PhotoViewer() {
     return urlCompareYear || (Number.isFinite(year) ? year - 1 : 2025);
   });
 
+  const comparisonPhotos = useMemo(() => {
+  return getPhotoManifest({
+    place: manifestPlace,
+    year: compareYear,
+    observationPoint,
+  }).filter(
+    (photo) => Number(photo.month) === monthIndex + 1
+  );
+  }, [
+    manifestPlace,
+    compareYear,
+    observationPoint,
+    monthIndex,
+  ]);
+
   const [swapSides, setSwapSides] = useState(false);
 
   const [activePhotoIndex, setActivePhotoIndex] = useState(() => {
@@ -103,14 +148,21 @@ export default function PhotoViewer() {
   // Reset selected photo only when entering a new album,
   // but do not override explicit ?photo=...
   useEffect(() => {
-    if (urlPhoto != null) return;
+  if (urlPhoto != null) return;
     setActivePhotoIndex(0);
-  }, [place, year, monthIndex, urlPhoto]);
+  }, [place, observationPoint, year, monthIndex, urlPhoto]);
 
   // Reset swap when selection changes
   useEffect(() => {
     setSwapSides(false);
-  }, [place, year, monthIndex, slotIndex, compareYear]);
+  }, [
+    place,
+    observationPoint,
+    year,
+    monthIndex,
+    slotIndex,
+    compareYear,
+  ]);
 
   // Toast
   const [toastOpen, setToastOpen] = useState(false);
@@ -209,7 +261,13 @@ export default function PhotoViewer() {
         slotIndex={slotIndex}
         onSlotChange={(i) => setSlotIndex(i)}
         slotEnabled={mode === "compare"}
-        onBack={() => navigate(placeMeta.feedPath)}
+        onBack={() => {
+          const query = observationPoint
+            ? `?observationPoint=${encodeURIComponent(observationPoint)}`
+            : "";
+
+          navigate(`${placeMeta.feedPath}${query}`);
+        }}
       />
 
       {mode === "compare" ? (
@@ -223,23 +281,35 @@ export default function PhotoViewer() {
       <main className="max-w-[1200px] mx-auto px-4 py-6">
         {mode === "photos" ? (
           <PhotosView
+            key={`${place}-${observationPoint}`}
             place={place}
             year={year}
             monthIndex={monthIndex}
             activeIndex={activePhotoIndex}
             setActiveIndex={setActivePhotoIndex}
             photos={monthPhotos}
+            manifestOnly={manifestOnly}
+            observationPointLabel={observationPointLabel}
           />
         ) : (
-          <CompareView
-            place={place}
-            monthIndex={monthIndex}
-            slotIndex={slotIndex}
-            primaryYear={year}
-            compareYear={compareYear}
-            swapSides={swapSides}
-            photos={monthPhotos}
-          />
+          <div className="space-y-4">
+            <ObservationPointLabel
+              label={observationPointLabel}
+            />
+
+            <CompareView
+              key={`${place}-${observationPoint}`}
+              place={place}
+              monthIndex={monthIndex}
+              slotIndex={slotIndex}
+              primaryYear={year}
+              compareYear={compareYear}
+              swapSides={swapSides}
+              photos={monthPhotos}
+              comparisonPhotos={comparisonPhotos}
+              manifestOnly={manifestOnly}
+            />
+          </div>
         )}
       </main>
     </div>

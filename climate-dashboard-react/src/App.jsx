@@ -120,6 +120,14 @@ export default function App() {
               }
             />
 
+            {/* Prevent access to Cothill viewer in production */}
+            {!import.meta.env.DEV && (
+              <Route
+                path="/viewer/cothill-fen/:year/:month"
+                element={<Navigate to="/" replace />}
+              />
+            )}
+
             {/* Cothill Fen — local development only */}
             {import.meta.env.DEV && (
               <Route

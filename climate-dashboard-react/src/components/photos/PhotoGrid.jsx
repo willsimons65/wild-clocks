@@ -4,7 +4,53 @@ import React, { useEffect, useState } from "react";
 import { MONTH_NAMES } from "@/constants/months";
 import { resolvePhotoUrl } from "@/utils/resolvePhotoUrl";
 
-export default function PhotoGrid({
+export default function PhotoGrid(props) {
+  const {
+    photos = [],
+    manifestOnly = false,
+    onPhotoClick,
+  } = props;
+
+  const useManifestPhotos =
+    manifestOnly ||
+    (Array.isArray(photos) && photos.length > 0);
+
+  if (!useManifestPhotos) {
+    return <LegacyPhotoGrid {...props} />;
+  }
+
+  const cornerClasses = [
+    "rounded-tl-2xl",
+    "rounded-tr-2xl",
+    "rounded-bl-2xl",
+    "rounded-br-2xl",
+  ];
+
+  return (
+    <div className="w-full grid grid-cols-2 grid-rows-2 gap-[5px]">
+      {Array.from({ length: 4 }, (_, i) => {
+        const photo = photos.find(
+          (p) => Number(p.slot) === i + 1
+        );
+
+        const src = photo?.url
+          ? resolvePhotoUrl(photo.url)
+          : null;
+
+        return (
+          <ManifestPhotoCell
+            key={`${i}-${src || "empty"}`}
+            src={src}
+            rounded={cornerClasses[i]}
+            onClick={() => onPhotoClick?.(i)}
+          />
+        );
+      })}
+    </div>
+  );
+}
+
+function LegacyPhotoGrid({
   year,
   place,
   month,
@@ -144,6 +190,51 @@ function PhotoCell({ src, rounded, contain = false, onClick }) {
           </div>
         </div>
       )}
+    </div>
+  );
+}
+
+function ManifestPhotoCell({ src, rounded, onClick }) {
+  const [status, setStatus] = useState("loading");
+
+  if (!src || status === "error") {
+    return (
+      <PhotoCell
+        src={null}
+        rounded={rounded}
+      />
+    );
+  }
+
+  return (
+    <div
+      className={`
+        relative aspect-square overflow-hidden
+        ${rounded}
+        bg-white/[0.03] border border-white/10
+        ${status === "ready" ? "cursor-pointer" : ""}
+      `}
+      onClick={status === "ready" ? onClick : undefined}
+    >
+      {status === "loading" && (
+        <div className="absolute inset-0 flex items-center justify-center bg-[#1A1A1A]">
+          <span className="text-white/40 text-xs">
+            Loading image…
+          </span>
+        </div>
+      )}
+
+      <img
+        src={src}
+        alt=""
+        onLoad={() => setStatus("ready")}
+        onError={() => setStatus("error")}
+        className={`
+          w-full h-full object-contain
+          transition-opacity duration-200
+          ${status === "ready" ? "opacity-100" : "opacity-0"}
+        `}
+      />
     </div>
   );
 }

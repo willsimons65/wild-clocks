@@ -1,10 +1,20 @@
 // src/data/photos/photoIndex.js
 
-export function makeSlotKey(place, year, monthIndex, slotIndex) {
-  const month = monthIndex + 1; // 1–12
-  const slot = slotIndex + 1;   // 1–4
+export function makeSlotKey(
+  place,
+  year,
+  monthIndex,
+  slotIndex,
+  observationPoint
+) {
+  const month = monthIndex + 1;
+  const slot = slotIndex + 1;
 
-  return `${place}__${year}__m${String(month).padStart(2, "0")}__s${slot}`;
+  const locationKey = observationPoint
+    ? `${place}__${observationPoint}`
+    : place;
+
+  return `${locationKey}__${year}__m${String(month).padStart(2, "0")}__s${slot}`;
 }
 
 export function sortPhotosDeterministically(a, b) {
@@ -47,7 +57,12 @@ export function buildPhotoIndex(manifests) {
   const photosBySlot = new Map();
 
   for (const manifest of manifests || []) {
-    const { place, year, photos } = manifest || {};
+    const {
+      place,
+      year,
+      photos,
+      observationPoint,
+    } = manifest || {};
 
     if (!place || !Number.isFinite(year) || !Array.isArray(photos)) continue;
 
@@ -67,8 +82,14 @@ export function buildPhotoIndex(manifests) {
         continue;
       }
 
-      const key = makeSlotKey(place, year, monthIndex, slotIndex);
-        const arr = photosBySlot.get(key) || [];
+      const key = makeSlotKey(
+        place,
+        year,
+        monthIndex,
+        slotIndex,
+        p.observationPoint ?? observationPoint
+      );
+      const arr = photosBySlot.get(key) || [];
         arr.push({
         ...p,
         url: normalizePhotoUrl(p.url),
@@ -86,18 +107,29 @@ export function buildPhotoIndex(manifests) {
   return { photosBySlot };
 }
 
-export function getPhotosForSlot(index, { place, year, monthIndex, slotIndex }) {
+export function getPhotosForSlot(
+  index,
+  { place, year, monthIndex, slotIndex, observationPoint }
+) {
   if (!index?.photosBySlot) return [];
 
-  const key = makeSlotKey(place, year, monthIndex, slotIndex);
+  const key = makeSlotKey(
+    place,
+    year,
+    monthIndex,
+    slotIndex,
+    observationPoint
+  );
+
   return index.photosBySlot.get(key) || [];
 }
 
-export function getLeadPhoto(index, { place, year, monthIndex, slotIndex }) {
-  const photos = getPhotosForSlot(index, { place, year, monthIndex, slotIndex });
+export function getLeadPhoto(index, options) {
+  const photos = getPhotosForSlot(index, options);
+
   return photos.length ? photos[0] : null;
 }
 
-export function hasSlotData(index, { place, year, monthIndex, slotIndex }) {
-  return getPhotosForSlot(index, { place, year, monthIndex, slotIndex }).length > 0;
+export function hasSlotData(index, options) {
+  return getPhotosForSlot(index, options).length > 0;
 }

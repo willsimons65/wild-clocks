@@ -47,7 +47,9 @@ export default function MonthBlock({
   ecowittDailyData,
   rainfallDailyData,
   photos = [],
-}) {
+  manifestOnly = place === "thousand-year-trust",
+  observationPoint = null,
+  }) {
   const navigate = useNavigate();
   const [microclimateMetric, setMicroclimateMetric] = useState("temperature");
 
@@ -239,15 +241,22 @@ case "rainfall":
         <div className="rounded-2xl bg-[#1E1E1E] relative">
           <PhotoGrid
             photos={photos}
-            manifestOnly={place === "thousand-year-trust"}
+            manifestOnly={manifestOnly}
             month={monthIndex}
             year={year}
             place={place}
             onPhotoClick={(i) => {
-              const photo = i + 1;
+              const params = new URLSearchParams({
+                mode: "photos",
+                photo: String(i + 1),
+              });
+
+              if (observationPoint) {
+                params.set("observationPoint", observationPoint);
+              }
 
               navigate(
-                `/viewer/${place}/${year}/${monthSlug}?mode=photos&photo=${photo}`,
+                `/viewer/${place}/${year}/${monthSlug}?${params.toString()}`,
                 { state: { from: "feed" } }
               );
             }}

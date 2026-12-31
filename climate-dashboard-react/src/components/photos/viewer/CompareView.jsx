@@ -33,6 +33,8 @@ export default function CompareView({
   compareYear,
   swapSides = false,
   photos = [],
+  comparisonPhotos = [],
+  manifestOnly = false,
 }) {
 
   const [status, setStatus] = useState("idle"); // idle | loading | ready | error
@@ -42,7 +44,10 @@ export default function CompareView({
   const [split, setSplit] = useState(0.5);
 
   const useManifestPhotos =
-  Array.isArray(photos) && photos.length > 0;
+    manifestOnly ||
+    (Array.isArray(photos) && photos.length > 0) ||
+    (Array.isArray(comparisonPhotos) &&
+      comparisonPhotos.length > 0);
 
   useEffect(() => {
     setSplit(0.5);
@@ -67,27 +72,32 @@ useEffect(() => {
       // ---------------------------------
       // Manifest / R2 mode (Cabilla)
       // ---------------------------------
-      if (useManifestPhotos) {
-        const slot = slotIndex + 1;
+    if (useManifestPhotos) {
+      const slot = slotIndex + 1;
 
-        const photo = photos.find(
+      function resolveSlotPhoto(records) {
+        const photo = records.find(
           (p) => Number(p.slot) === slot
         );
 
-        const resolved = photo?.url
+        return photo?.url
           ? {
               ...photo,
               url: resolvePhotoUrl(photo.url),
             }
           : null;
-
-        if (cancelled) return;
-
-        setPrimaryPhoto(resolved);
-        setComparePhoto(null);
-        setStatus("ready");
-        return;
       }
+
+      const primary = resolveSlotPhoto(photos);
+      const comparison = resolveSlotPhoto(comparisonPhotos);
+
+      if (cancelled) return;
+
+      setPrimaryPhoto(primary);
+      setComparePhoto(comparison);
+      setStatus("ready");
+      return;
+    }
 
       // ---------------------------------
       // Legacy mode
@@ -142,6 +152,7 @@ useEffect(() => {
   primaryYear,
   compareYear,
   photos,
+  comparisonPhotos,
   useManifestPhotos,
 ]);
 

@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState, useCallback } from "react";
 import { MONTH_NAMES } from "@/constants/months";
 import { resolvePhotoUrl } from "@/utils/resolvePhotoUrl";
+import ObservationPointLabel from "./ObservationPointLabel";
 
 function getLegacyMonthUrlOptions({ place, year, monthIndex, count = 4 }) {
   const monthLabel = MONTH_NAMES[monthIndex] || null;
@@ -27,6 +28,8 @@ export default function PhotosView({
   activeIndex,
   setActiveIndex,
   photos = [],
+  manifestOnly = false,
+  observationPointLabel = null,
 }) {
 
   const monthLabel = MONTH_NAMES[monthIndex] || "Month";
@@ -35,7 +38,9 @@ export default function PhotosView({
   const [urls, setUrls] = useState([null, null, null, null]);
 
 useEffect(() => {
-  const useManifestPhotos = Array.isArray(photos) && photos.length > 0;
+  const useManifestPhotos =
+  manifestOnly ||
+  (Array.isArray(photos) && photos.length > 0);
 
   const candidates = useManifestPhotos
     ? Array.from({ length: 4 }, (_, i) => {
@@ -94,7 +99,7 @@ useEffect(() => {
   return () => {
     cancelled = true;
   };
-}, [place, year, monthIndex, photos]);
+}, [place, year, monthIndex, photos, manifestOnly]);
 
   // Safety: if activeIndex points to empty, shift to first available
   useEffect(() => {
@@ -120,7 +125,9 @@ useEffect(() => {
       setExpanded(false);
     }, [place, year, monthIndex, activeIndex]);
 
-    const isManifestViewer = Array.isArray(photos) && photos.length > 0;
+    const isManifestViewer = 
+      manifestOnly ||
+      Array.isArray(photos) && photos.length > 0;
 
   // ------------------------------------------------------------
   // Correct prev/next based on actual valid photos
@@ -259,6 +266,14 @@ const animClass =
           : "bg-black/30",
       ].join(" ")}
     >
+
+      {observationPointLabel && !expanded && (
+        <div className="absolute top-4 left-0 right-0 z-20 pointer-events-none">
+          <ObservationPointLabel
+            label={observationPointLabel}
+          />
+        </div>
+      )}
 
       {/* Foreground main image */}
       {currentSrc ? (
