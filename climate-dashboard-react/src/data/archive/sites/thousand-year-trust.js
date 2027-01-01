@@ -77,6 +77,19 @@ export const thousandYearTrustArchive = {
 
                 objectKey: "cabilla/daily/2026/cabilla-daily-2026-11.csv",
               },
+              {
+                month: 12,
+
+                startDate: "2026-12-01",
+
+                endDate: "2026-12-31",
+
+                sizeBytes: 3771,
+
+                format: "csv",
+                
+                objectKey: "cabilla/daily/2026/cabilla-daily-2026-12.csv",
+              },
             ],
         },
         ],
@@ -167,6 +180,23 @@ export const thousandYearTrustArchive = {
 
                 placeholder: false,
               },
+              {
+                month: 12,
+
+                startDate: "2026-12-01",
+
+                endDate: "2026-12-31",
+
+                sizeBytes: 1164748,
+
+                format: "csv",
+
+                objectKey:
+                  "cabilla/full-resolution/2026/december/cabilla-full-resolution-2026-12.csv",
+
+                placeholder: false,
+              },
+
             ],
         },
         ],

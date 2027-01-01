@@ -103,6 +103,38 @@
           "canopyObservations": 8568,
           "partialDays": 0
         }
+      },
+      "12": {
+        "days": 31,
+        "buffering": {
+          "canopyCooling": 0.6,
+          "humidityDifference": 2.4,
+          "soilMoisture": 69.5,
+          "days": 26
+        },
+        "outside": {
+          "meanTemp": 8.8,
+          "maxTemp": 14.1,
+          "minTemp": 1.5,
+          "humidity": 95.4,
+          "observations": 8871,
+          "solarRadiation": 10.5,
+          "maxSolarRadiation": 253.3
+        },
+        "underCanopy": {
+          "meanTemp": 8.6,
+          "maxTemp": 13.1,
+          "minTemp": 2.3,
+          "humidity": 97.3,
+          "observations": 8855
+        },
+        "rainfallMm": 248.1,
+        "coverage": {
+          "expectedObservations": 8928,
+          "outsideObservations": 8871,
+          "canopyObservations": 8855,
+          "partialDays": 0
+        }
       }
     }
   }
