@@ -18,6 +18,7 @@ import FieldNotes from "@/pages/FieldNotes";
 import InsightsPage from "@/components/insights/InsightsPage";
 import PhotoViewer from "@/pages/PhotoViewer";
 import GalleryPage from "@/pages/GalleryPage";
+import { CURRENT_YEAR } from "@/utils/observationYears";
 
 import {
   isMetricAvailable,
@@ -27,11 +28,17 @@ import {
 import ArchiveReview from "@/pages/ArchiveReview";
 
 export default function App() {
-  const DEFAULT_YEAR = 2026;
+  const YEAR_STORAGE_KEY = `wildclocks:year:${CURRENT_YEAR}`;
 
   const [year, setYear] = useState(() => {
-    const stored = localStorage.getItem("wildclocks:year");
-    return stored ? Number(stored) : DEFAULT_YEAR;
+    const stored = localStorage.getItem(YEAR_STORAGE_KEY);
+    const savedYear = Number(stored);
+
+    return Number.isInteger(savedYear) &&
+      savedYear >= 2024 &&
+      savedYear <= CURRENT_YEAR
+      ? savedYear
+      : CURRENT_YEAR;
   });
 
   const [place, setPlace] = useState(() => {
@@ -52,8 +59,8 @@ export default function App() {
       : littleKneppClimate;
 
   useEffect(() => {
-    localStorage.setItem("wildclocks:year", String(year));
-  }, [year]);
+    localStorage.setItem(YEAR_STORAGE_KEY, String(year));
+  }, [year, YEAR_STORAGE_KEY]);
 
   useEffect(() => {
     localStorage.setItem("wildclocks:place", place);

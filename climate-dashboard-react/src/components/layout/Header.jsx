@@ -10,6 +10,7 @@ import ViewToggle from "@/components/layout/ViewToggle";
 import GalleryIcon from "@/images/assets/gallery-1.svg";
 import NavPill from "@/components/ui/NavPill";
 import { places } from "@/data/places";
+import { getObservationYears } from "@/utils/observationYears";
 
 export default function Header({
   place,
@@ -58,10 +59,7 @@ export default function Header({
     navigate(-1);
   }
 
-  const years = [
-    { year: 2025 },
-    { year: 2026 },
-  ];
+  const years = getObservationYears(2025);
 
   const metricControl = (
     <MetricSelector

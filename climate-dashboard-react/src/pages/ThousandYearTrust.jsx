@@ -40,18 +40,6 @@ import { cabillaFutureHeatStress } from "@/data/heat-stress/cabilla/future-heat-
 
 import ArchiveView from "@/components/archive/ArchiveView";
 
-import { getCabillaComparisonSeries } from
-  "@/data/cabilla/transformCabillaDailySeries";
-
-console.log(
-  "September comparison:",
-  getCabillaComparisonSeries(
-    cabillaEcowittDaily,
-    2026,
-    9
-  )
-);
-
 export default function ThousandYearTrust({
   year,
   setYear,
@@ -105,7 +93,15 @@ export default function ThousandYearTrust({
     []
   );
 
-  const [sortOrder, setSortOrder] = useState("newest");
+  const [sortOrder, setSortOrder] = useState(
+  Number(year) === 2027 ? "oldest" : "newest"
+  );
+
+useEffect(() => {
+  setSortOrder(
+    Number(year) === 2027 ? "oldest" : "newest"
+  );
+}, [year]);
 
   const [bufferingMetric, setBufferingMetric] =
   useState("cooling");

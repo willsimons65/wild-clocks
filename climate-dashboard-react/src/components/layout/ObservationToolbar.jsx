@@ -3,12 +3,9 @@
 import YearSelector from "@/components/ui/YearSelector";
 import MetricSelector from "@/components/ui/MetricSelector";
 import MonthSortControl from "@/components/ui/MonthSortControl";
+import { getObservationYears } from "@/utils/observationYears";
 
-const DEFAULT_YEARS = [
-  { year: 2024 },
-  { year: 2025 },
-  { year: 2026 },
-];
+const DEFAULT_YEARS = getObservationYears();
 
 const VIEWS = [
   { value: "feed", label: "Observations" },
